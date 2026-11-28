@@ -1,0 +1,32 @@
+gitlabUrl: "http://gitlab:8080"
+
+concurrent: 1
+
+rbac:
+  create: true
+  clusterWideAccess: false
+
+serviceAccount:
+  create: true
+
+runners:
+  secret: gitlab-runner-auth
+
+  config: |
+    [[runners]]
+      executor = "kubernetes"
+      clone_url = "http://gitlab:8080"
+
+      [runners.kubernetes]
+        namespace = "gitlab"
+        image = "alpine:3"
+        privileged = false
+
+        cpu_request = "100m"
+        cpu_limit = "1"
+        memory_request = "128Mi"
+        memory_limit = "512Mi"
+
+        helper_cpu_request = "100m"
+        helper_memory_request = "128Mi"
+        helper_memory_limit = "256Mi"

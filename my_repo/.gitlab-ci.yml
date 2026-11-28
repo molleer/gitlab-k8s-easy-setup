@@ -1,0 +1,19 @@
+stages:
+  - test
+
+kubernetes-smoke-test:
+  stage: test
+  image: alpine:3
+  tags:
+    - k8s-lab
+  script:
+    - echo "Hello from a Kubernetes job pod"
+    - hostname
+    - uname -a
+    - mkdir -p output
+    - echo "Runner test succeeded" > output/result.txt
+    - sleep 30
+  artifacts:
+    paths:
+      - output/result.txt
+    expire_in: 1 day
